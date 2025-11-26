@@ -1,0 +1,22 @@
+{
+  "name": "calculadora-js",
+  "version": "1.0.0",
+  "description": "Una calculadora simple en JavaScript que funciona con teclas numéricas.",
+  "main": "src/js/main.js",
+  "scripts": {
+    "start": "live-server .",
+    "build": "echo 'No build process defined.'"
+  },
+  "keywords": [
+    "calculadora",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}

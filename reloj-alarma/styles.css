@@ -1,0 +1,366 @@
+/* ========================================
+   ESTILOS DEL RELOJ DIGITAL CON ALARMA
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.contenedor {
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========== SALUDO ========== */
+.saludo {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #64ff7f;
+    text-shadow: 0 0 10px rgba(100, 255, 127, 0.5);
+    font-weight: bold;
+}
+
+/* ========== RELOJ DIGITAL ========== */
+.reloj-digital {
+    position: relative;
+    text-align: center;
+    margin: 30px 0;
+}
+
+.reloj {
+    /* Efecto de pantalla digital */
+    background: #000;
+    border: 3px solid #64ff7f;
+    border-radius: 10px;
+    padding: 30px 20px;
+    font-size: 72px;
+    font-weight: bold;
+    color: #64ff7f;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 20px rgba(100, 255, 127, 0.8);
+    letter-spacing: 5px;
+    box-shadow: 
+        0 0 20px rgba(100, 255, 127, 0.3) inset,
+        0 0 40px rgba(100, 255, 127, 0.2);
+    word-spacing: 10px;
+}
+
+/* Animación de parpadeo cuando suena la alarma */
+.reloj.alarma-sonando {
+    animation: parpadeo 0.5s infinite;
+    background: #1a0000;
+    color: #ff4444;
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+    border-color: #ff4444;
+    box-shadow: 
+        0 0 20px rgba(255, 68, 68, 0.3) inset,
+        0 0 40px rgba(255, 68, 68, 0.2);
+}
+
+@keyframes parpadeo {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.botones-modo {
+    margin-top: 15px;
+}
+
+.btn-modo {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-modo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* ========== FECHA ========== */
+.fecha {
+    text-align: center;
+    font-size: 14px;
+    color: #a0aec0;
+    margin: 20px 0 30px;
+    font-style: italic;
+}
+
+/* ========== SECCIÓN DE ALARMA ========== */
+.seccion-alarma {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 0;
+}
+
+.seccion-alarma h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.grupo-entrada {
+    margin-bottom: 20px;
+}
+
+.grupo-entrada label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #cbd5e0;
+}
+
+.input-hora {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid rgba(100, 255, 127, 0.5);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #64ff7f;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-hora:focus {
+    outline: none;
+    border-color: #64ff7f;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 15px rgba(100, 255, 127, 0.3);
+}
+
+.input-hora::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* ========== GRUPO DE BOTONES ========== */
+.grupo-botones {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-establecer {
+    background: linear-gradient(135deg, #64ff7f 0%, #32dd91 100%);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(100, 255, 127, 0.3);
+}
+
+.btn-establecer:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 255, 127, 0.5);
+}
+
+.btn-establecer:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-cancelar {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.btn-cancelar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+}
+
+.btn-cancelar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========== INDICADOR DE ALARMA ========== */
+.indicador-alarma {
+    background: rgba(100, 255, 127, 0.1);
+    border: 1px solid rgba(100, 255, 127, 0.5);
+    border-radius: 8px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #64ff7f;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.indicador-alarma.oculto {
+    display: none;
+}
+
+.circulo-alarma {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #64ff7f;
+    border-radius: 50%;
+    animation: pulso 1s infinite;
+}
+
+@keyframes pulso {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(100, 255, 127, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(100, 255, 127, 0);
+    }
+}
+
+/* ========== NOTIFICACIÓN DE ALARMA ========== */
+.notificacion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.notificacion.oculto {
+    display: none;
+}
+
+.contenido-notificacion {
+    background: linear-gradient(135deg, #1a0000 0%, #4a0000 100%);
+    border: 3px solid #ff4444;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    animation: aparecer 0.5s ease;
+    box-shadow: 0 0 50px rgba(255, 68, 68, 0.5);
+}
+
+@keyframes aparecer {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.contenido-notificacion h3 {
+    font-size: 28px;
+    color: #ff6666;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(255, 68, 68, 0.8);
+    animation: parpadeo 0.5s infinite;
+}
+
+.contenido-notificacion p {
+    font-size: 18px;
+    color: #ffaaaa;
+    margin-bottom: 25px;
+}
+
+.btn-dismiss {
+    background: linear-gradient(135deg, #ff6666 0%, #ff3333 100%);
+    color: white;
+    padding: 12px 30px;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(255, 68, 68, 0.4);
+}
+
+.btn-dismiss:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 68, 68, 0.6);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    .contenedor {
+        padding: 20px;
+    }
+    
+    .saludo {
+        font-size: 20px;
+    }
+    
+    .reloj {
+        font-size: 48px;
+        padding: 20px 15px;
+        letter-spacing: 3px;
+    }
+    
+    .fecha {
+        font-size: 12px;
+    }
+    
+    .seccion-alarma {
+        padding: 15px;
+    }
+    
+    .seccion-alarma h2 {
+        font-size: 16px;
+    }
+    
+    .grupo-botones {
+        flex-direction: column;
+    }
+    
+    .btn {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

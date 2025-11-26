@@ -1,0 +1,205 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 100%;
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.titulo {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* Div que muestra el color */
+.color-display {
+    width: 100%;
+    height: 300px;
+    border-radius: 15px;
+    background-color: #ffffff;
+    margin-bottom: 30px;
+    border: 2px solid #e0e0e0;
+    transition: background-color 0.5s ease, box-shadow 0.5s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.color-display:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Información del color */
+.color-info {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.color-code {
+    flex: 1;
+    min-width: 120px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 2px;
+    font-family: 'Courier New', monospace;
+    background-color: #f5f5f5;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.color-code:hover {
+    background-color: #f0f0f0;
+    border-color: #667eea;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-generate {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-generate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-generate:active {
+    transform: translateY(0);
+}
+
+.btn-copy {
+    background-color: #4CAF50;
+    color: white;
+    flex: 1;
+    min-width: 150px;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-copy:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+}
+
+.btn-copy:active {
+    transform: translateY(0);
+}
+
+/* Mensaje de confirmación */
+.copy-confirmation {
+    text-align: center;
+    height: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4CAF50;
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.copy-confirmation.show {
+    opacity: 1;
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+
+    .titulo {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .color-display {
+        height: 250px;
+        margin-bottom: 20px;
+    }
+
+    .color-info {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .color-code {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .btn-copy {
+        width: 100%;
+    }
+
+    .btn {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 15px;
+    }
+
+    .color-display {
+        height: 200px;
+    }
+
+    .titulo {
+        font-size: 20px;
+    }
+}

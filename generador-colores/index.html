@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Colores Aleatorios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="titulo">Generador de Colores Aleatorios</h1>
+        
+        <!-- Div que muestra el color actual -->
+        <div class="color-display" id="colorDisplay"></div>
+        
+        <!-- Contenedor de información del color -->
+        <div class="color-info">
+            <p class="color-code" id="colorCode">#FFFFFF</p>
+            <button class="btn btn-copy" id="copyBtn" title="Copiar código hexadecimal">
+                📋 Copiar Código
+            </button>
+        </div>
+        
+        <!-- Botón para generar nuevo color -->
+        <button class="btn btn-generate" id="generateBtn">Generar Color</button>
+        
+        <!-- Mensaje de confirmación -->
+        <p class="copy-confirmation" id="copyMessage"></p>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

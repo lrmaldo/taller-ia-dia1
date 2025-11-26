@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj Digital con Alarma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Saludo según hora del día -->
+        <h1 id="saludo" class="saludo">Buenos días</h1>
+        
+        <!-- Display del reloj digital -->
+        <div class="reloj-digital">
+            <div id="reloj" class="reloj">00:00:00</div>
+            <div class="botones-modo">
+                <button id="btnModo" class="btn-modo">24h</button>
+            </div>
+        </div>
+        
+        <!-- Display de fecha -->
+        <div id="fecha" class="fecha">Lunes, 01 de Enero de 2024</div>
+        
+        <!-- Sección de alarma -->
+        <div class="seccion-alarma">
+            <h2>⏰ Alarma</h2>
+            
+            <!-- Input para seleccionar hora -->
+            <div class="grupo-entrada">
+                <label for="horaAlarma">Selecciona la hora de alarma:</label>
+                <input 
+                    type="time" 
+                    id="horaAlarma" 
+                    class="input-hora"
+                >
+            </div>
+            
+            <!-- Botones de control -->
+            <div class="grupo-botones">
+                <button id="btnEstablecerAlarma" class="btn btn-establecer">
+                    Establecer Alarma
+                </button>
+                <button id="btnCancelarAlarma" class="btn btn-cancelar" disabled>
+                    Cancelar Alarma
+                </button>
+            </div>
+            
+            <!-- Indicador de alarma activa -->
+            <div id="indicadorAlarma" class="indicador-alarma oculto">
+                <span class="circulo-alarma"></span>
+                <span id="textoAlarma">Alarma: --:--</span>
+            </div>
+        </div>
+        
+        <!-- Área de notificación para cuando suene la alarma -->
+        <div id="notificacion" class="notificacion oculto">
+            <div class="contenido-notificacion">
+                <h3>⏰ ¡LA ALARMA HA SONADO!</h3>
+                <p id="horaAlarmaSonada">Hora: 00:00</p>
+                <button id="btnDismiss" class="btn btn-dismiss">Aceptar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio para la alarma (simulada con alert, pero aquí va referencia) -->
+    <audio id="audioAlarma" style="display: none;">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+    
+    <script src="main.js"></script>
+</body>
+</html>
